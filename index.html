@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tina Kumari Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, calm, professional: a Computer Science graduate's portfolio
+   IDEA a sunroom: morning light through a window falling on a data notebook; matches Tina's Sunroom reels
+   PICTURE window-light glow and leaf shadows behind the hero, a query console you can run, chart drawings on cards
+   COLOUR butter cream ground, apricot accent, sage support, deep cocoa ink; dusk version for dark mode
+   TYPE Fraunces display + DM Sans text, JetBrains Mono only inside the query panel
+   LAYOUT laptop: intro left, query panel right, stats row under both; phone: intro, panel, stats stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e4,#221a16);--bg2:light-dark(#f6e8d2,#2a201b);--card:light-dark(#fffaf1,#2c221d);--ink:light-dark(#3a2a22,#f6ecdf);--mute:light-dark(#76625a,#c4b2a4);--rose:light-dark(#c9683f,#f2a07b);--blush:light-dark(#f8d6bf,#5a3a2b);--taupe:light-dark(#6f8c69,#a9c2a3);--rule:light-dark(#ecdcc4,#3d3029);--panel:light-dark(#3a2a22,#16100d);--pink:light-dark(#fbe6cf,#33271f);--sage:light-dark(#dfe8d6,#2f3a2c);--sun:light-dark(#ffd78a,#c9773f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:64px}
+.mark{font:600 22px Fraunces,serif;text-decoration:none}
+.mark span{color:var(--rose)}
+nav{display:flex;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;font-size:15px;color:var(--mute)}
+nav a:hover,nav a:focus-visible{color:var(--rose)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:22px;color:var(--mute);font-size:15px}
+.mono{width:52px;height:52px;border-radius:50%;background:var(--blush);color:var(--rose);display:grid;place-items:center;font:600 20px Fraunces,serif}
+.hero h1{font-size:clamp(44px,6.4vw,72px)}
+.tag{font:500 clamp(22px,2.6vw,28px)/1.25 Fraunces,serif;color:var(--rose);margin:10px 0 18px}
+.hero p{font-size:17px;max-width:56ch;margin:0;color:var(--ink)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.main{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn:hover{border-color:var(--rose)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--taupe);outline-offset:2px}
+.term{background:var(--panel);color:#fbeee0;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(120,70,30,.45)}
+.term .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:rgba(255,255,255,.05)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#e9a7a0}.term .bar i:nth-child(2){background:#e8cfa0}.term .bar i:nth-child(3){background:#b9cfa8}
+.term .bar span{margin-left:8px;font:13px "JetBrains Mono",monospace;color:#d6bfa8}
+.term pre{margin:0;padding:18px 20px 6px;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .k{color:#f6b48f}.term .s{color:#e8cfa0}
+.term dl{margin:0;padding:6px 20px 20px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;font:14px "JetBrains Mono",monospace}
+.term dt{color:#bfa792}.term dd{margin:0}
+.term .ok{color:#b9dfa8}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(32px,5vw,56px)}
+.stats div{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px}
+.stats b{display:block;font:600 clamp(26px,3vw,34px)/1.1 Fraunces,serif;color:var(--rose);white-space:nowrap}
+.stats span{font-size:14px;color:var(--mute)}
+.head{margin-bottom:26px}
+.head h2{font-size:clamp(32px,4.4vw,46px)}
+.head p{margin:10px 0 0;color:var(--mute);max-width:62ch;font-size:17px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.about p{font-size:17px;margin:0 0 14px}
+.def{border-top:1px solid var(--rule)}
+.def div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.def b{font-weight:600}
+.def span{color:var(--mute)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.filters button{font:500 15px "DM Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters .n{opacity:.6;margin-left:6px;font-size:13px}
+.skillnote{font-size:15px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-8px 0 20px}
+.skillnote b{color:var(--rose)}
+.skillnote button{font:inherit;color:var(--rose);background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:18px;overflow:hidden;transition:transform .25s ease,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--blush)}
+.thumb{aspect-ratio:16/9;background:var(--pink)}
+.thumb svg{width:100%;height:100%;display:block}
+.cb{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.meta{font-size:13px;color:var(--taupe);font-weight:500}
+.metric{font:600 19px/1.3 Fraunces,serif;color:var(--rose)}
+.card h3{font-size:20px;font-family:"DM Sans",sans-serif;font-weight:700;letter-spacing:-.01em}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.tags span{font-size:13px;background:var(--bg2);border-radius:999px;padding:3px 10px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--rule)}
+.acts button,.acts a{font:600 14px "DM Sans",sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:0 10px 0 0;background:none;border:0;color:var(--rose);text-decoration:none;cursor:pointer}
+.acts a{color:var(--ink);margin-left:auto}
+.acts .priv{margin-left:auto;font-size:13px;color:var(--mute);display:inline-flex;align-items:center}
+.tl{position:relative;padding-left:28px;border-left:2px solid var(--blush);display:grid;gap:26px}
+.tl article{position:relative;display:grid;grid-template-columns:12em minmax(0,1fr);gap:20px}
+.tl article::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:3px solid var(--rose)}
+.when{font-size:14px;color:var(--mute)}
+.cur{display:inline-block;margin-top:6px;font-size:13px;background:var(--blush);color:var(--ink);border-radius:999px;padding:2px 10px}
+.tl h3{font-size:22px}
+.org{color:var(--taupe);margin:2px 0 8px;font-weight:500}
+.tl ul{margin:0;padding-left:18px}.tl li{margin:4px 0}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kit section{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:20px}
+.kit h3{font:700 16px "DM Sans",sans-serif;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.chips span{font:500 14px "DM Sans",sans-serif;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.chips button{cursor:pointer}
+.chips button:hover{border-color:var(--rose);color:var(--rose)}
+.chips em{font-style:normal;font-size:12px;background:var(--blush);border-radius:999px;padding:0 7px;color:var(--ink)}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cred{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:20px}
+.cred h3{font-size:20px;margin:6px 0}
+.cred p{margin:0;color:var(--mute);font-size:15px}
+.code{display:inline-block;font:500 12px "JetBrains Mono",monospace;background:var(--blush);border-radius:6px;padding:2px 8px;margin-top:10px}
+.contact{text-align:left;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(34px,4.8vw,52px)}
+.contact p{font-size:17px;color:var(--mute);max-width:52ch}
+.mailbox{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:22px}
+.mailbox .addr{font:600 clamp(17px,2vw,20px) "DM Sans",sans-serif;overflow-wrap:anywhere;margin-bottom:14px}
+.copied{font-size:14px;color:var(--rose);min-height:1.4em;margin-top:8px}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(760px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink);max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(58,42,34,.55)}
+.dl{padding:clamp(22px,4vw,36px)}
+.x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.dl h2{font-size:clamp(26px,4vw,34px);margin:6px 52px 14px 0}
+.dl h4{font:700 15px "DM Sans",sans-serif;color:var(--rose);margin:20px 0 6px}
+.dl ul{padding-left:18px;margin:0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0}
+.nums div{background:var(--bg2);border-radius:14px;padding:12px}
+.nums b{display:block;font:600 clamp(20px,3vw,26px)/1.15 Fraunces,serif;color:var(--rose)}
+.nums span{font-size:13px;color:var(--mute)}
+@media(max-width:960px){.grid,.kit,.creds{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.about,.contact{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid,.kit,.creds{grid-template-columns:minmax(0,1fr)}.tl article{grid-template-columns:minmax(0,1fr);gap:4px}.def div{grid-template-columns:minmax(0,1fr);gap:2px}nav a{padding:10px 8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+
+.top nav a.on{color:var(--rose)}
+.qtabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 0}
+.qtabs button{font:500 13px "JetBrains Mono",monospace;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#e6d2bf;cursor:pointer}
+.qtabs button[aria-pressed=true]{background:#f6b48f;color:#3a2a22;border-color:#f6b48f}
+.term pre{min-height:4.2em}
+.term dl{min-height:13.2em;align-content:start}
+.term .caret{display:inline-block;width:8px;height:1.1em;background:#f6b48f;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.term .foot{padding:0 20px 16px;font:13px "JetBrains Mono",monospace;color:#bfa792}
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ftabs{display:grid;gap:8px}
+.ftabs button{text-align:left;font:inherit;padding:14px 16px;border-radius:14px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.ftabs button b{display:block;font-size:16px}
+.ftabs button span{font-size:14px;color:var(--mute)}
+.ftabs button[aria-pressed=true]{border-color:var(--rose);box-shadow:inset 4px 0 0 var(--rose)}
+.fview{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.fview .lbl{font-size:14px;color:var(--mute)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end;margin:14px 0 18px}
+.pair b{display:block;font:600 clamp(34px,5vw,54px)/1 Fraunces,serif;white-space:nowrap}
+.pair .was b{color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--blush)}
+.pair .now b{color:var(--rose)}
+.pair .arr{font:500 28px Fraunces,serif;color:var(--taupe);padding-bottom:6px}
+.pair span{font-size:13px;color:var(--mute)}
+.meter{position:relative;height:10px;border-radius:99px;background:var(--bg2);margin:6px 0 4px}
+.meter i{position:absolute;top:0;bottom:0;left:0;border-radius:99px;transition:width .6s ease}
+.meter .m1{background:var(--blush)}.meter .m2{background:var(--rose)}
+.fview p{margin:16px 0 0}
+.fview .go{margin-top:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;max-width:360px;position:relative}
+.search input{width:100%;font:16px "DM Sans",sans-serif;min-height:46px;padding:0 16px 0 40px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.search input:focus{outline:3px solid var(--blush);border-color:var(--rose)}
+.search svg{position:absolute;left:14px;top:14px;width:18px;height:18px;stroke:var(--mute)}
+.count{font-size:14px;color:var(--mute);margin-left:auto}
+.empty{grid-column:1/-1;padding:48px 20px;text-align:center;color:var(--mute);border:1px dashed var(--rule);border-radius:18px}
+.card .thumb{cursor:pointer}
+.tl article{cursor:default}
+.tl details summary{cursor:pointer;color:var(--rose);font-weight:600;font-size:14px;min-height:36px;display:inline-flex;align-items:center;list-style:none}
+.tl details summary::-webkit-details-marker{display:none}
+.tl details[open] summary{margin-bottom:4px}
+.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.repo{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:20px;text-decoration:none;transition:border-color .2s}
+.repo:hover{border-color:var(--rose)}
+.repo .rn{font:500 15px "JetBrains Mono",monospace;color:var(--rose);overflow-wrap:anywhere}
+.repo p{margin:0;font-size:15px;color:var(--mute)}
+.repo .rl{margin-top:auto;padding-top:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.repo .rl em{font-style:normal;color:var(--taupe)}
+.dnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.dnav button{font:600 14px "DM Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.dnav button:hover{border-color:var(--rose)}
+.dbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.totop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+.totop.show{opacity:1;pointer-events:auto}
+@media(max-width:960px){.repos{grid-template-columns:repeat(2,minmax(0,1fr))}.find{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.repos{grid-template-columns:minmax(0,1fr)}.ftabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ftabs button span{display:none}.count{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.term .caret{animation:none}.meter i{transition:none}}
+
+.sunhero{position:relative;overflow:hidden;isolation:isolate}
+.sunhero>.wrap{position:relative;z-index:1}
+.light{position:absolute;inset:0;z-index:0;pointer-events:none}
+.light svg{width:100%;height:100%;display:block}
+.glow{position:absolute;top:-22%;right:-12%;width:min(780px,90vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--sun) 70%,transparent) 0%,color-mix(in srgb,var(--sun) 22%,transparent) 42%,transparent 70%);z-index:0;pointer-events:none;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.06);opacity:.85}}
+.note{font:600 clamp(22px,2.4vw,27px)/1.15 Caveat,"Segoe Print",cursive;color:var(--taupe);transform:rotate(-3deg);display:inline-block;margin:0 0 6px 2px}
+.hint{display:flex;align-items:center;gap:6px;justify-content:flex-end;font:600 21px/1 Caveat,"Segoe Print",cursive;color:var(--taupe);margin:0 6px 8px 0;transform:rotate(-2deg)}
+.hint svg{width:46px;height:34px;stroke:var(--taupe);fill:none;stroke-width:2;stroke-linecap:round}
+.mono{background:linear-gradient(140deg,var(--sun),var(--blush));color:var(--ink)}
+.stats div{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(4px)}
+.alt{background:var(--bg2)}
+#findings{background:linear-gradient(180deg,var(--bg),var(--sage) 140%)}
+.cred .code,.chips em{background:var(--sage)}
+.tl{border-left-color:var(--sage)}
+.ftabs button[aria-pressed=true]{background:color-mix(in srgb,var(--blush) 35%,var(--card))}
+::selection{background:var(--sun);color:#3a2a22}
+@media(max-width:960px){.hint{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top">TK<span>.</span></a>
+  <nav id="nav"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#github">GitHub</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="band sunhero">
+  <div class="glow"></div>
+  <div class="light" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+    <g filter="url(#soft)" fill="var(--sun)" opacity=".22">
+      <polygon points="640,-40 800,-40 1010,820 850,820"/><polygon points="830,-40 990,-40 1200,820 1040,820"/>
+      <polygon points="1020,-40 1180,-40 1390,820 1230,820"/>
+    </g>
+    <g fill="var(--taupe)" opacity=".13">
+      <path d="M1210 520c-60-10-120 30-150 90 60 10 120-30 150-90z"/><path d="M1220 600c-70 0-120 50-140 110 70 0 120-50 140-110z"/>
+      <path d="M1200 430c-50-20-110 10-140 60 50 20 110-10 140-60z"/><path d="M1180 700c2-120-6-240-40-330" stroke="var(--taupe)" stroke-width="4" fill="none"/>
+      <path d="M-20 40c60 10 110 60 120 120-60-10-110-60-120-120z"/><path d="M-30 140c70-5 120 40 135 100-70 5-120-40-135-100z"/>
+    </g>
+  </svg></div>
+  <div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="who"><span class="mono">TK</span><span>Melbourne, VIC</span></div>
+      <span class="note">hi, I'm Tina. I check the numbers.</span>
+      <h1>Tina Kumari</h1>
+      <div class="tag">I turn messy data into answers you can trust.</div>
+      <p>Computer Science graduate from Deakin University, with a Data Science major and a Distinction average. I build analyses, dashboards and models in Python, SQL, Power BI and Tableau, and I always check that a result holds up before I report it. Available now for analytics, reporting, data science and software roles, and open to relocating.</p>
+      <div class="btns">
+        <a class="btn main" href="#work">See my work →</a>
+        <a class="btn" href="https://github.com/tinak25">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/tinakumari/">LinkedIn</a>
+      </div>
+    </div>
+    <div><div class="hint">try running a query<svg viewBox="0 0 46 34"><path d="M4 6c14 0 28 6 34 22"/><path d="M30 24l8 5 3-9"/></svg></div>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i><span>tina.sql</span></div>
+      <div class="qtabs" id="qtabs" role="group" aria-label="Run a query"></div>
+      <pre id="qtext" aria-live="polite"></pre>
+      <dl id="qrows"></dl>
+      <div class="foot" id="qfoot"></div>
+    </div></div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap about">
+  <div>
+    <div class="head"><h2>Where analysis meets checking the numbers</h2></div>
+    <p>I like the part of a project where something doesn't add up. In my portfolio that meant finding duplicate patients behind a published 98.5% accuracy, a logging bug that hid every loss in a game agent, and port numbers doing the work in an attack detector.</p>
+    <p>On placement I helped build reporting for a real client and automated their data entry. In IT support and customer-facing work I learned to explain technical things clearly to the people who need them.</p>
+  </div>
+  <div class="def">
+    <div><b>Analysis</b><span>Python (pandas, NumPy), SQL, PostgreSQL, R, regex and text mining, survey weighting</span></div>
+    <div><b>Reporting</b><span>Power BI, Tableau, Excel, Airtable, Bokeh, Plotly, Matplotlib, Streamlit</span></div>
+    <div><b>Models</b><span>scikit-learn, XGBoost, PyTorch, TensorFlow, Hugging Face, honest evaluation</span></div>
+    <div><b>Engineering</b><span>C++17, threads, OpenMP, MPI, OpenCL, Git, pytest, Docker</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="findings"><div class="wrap">
+  <div class="head"><h2>What checking changed</h2><p>Four results that looked fine until I tested them properly. Pick one to see the before and after.</p></div>
+  <div class="find">
+    <div class="ftabs" id="ftabs" role="group" aria-label="Choose a finding"></div>
+    <div class="fview" id="fview" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><p>Each project leads with its key result. Open a case study for the problem, my approach and the outcome, or go straight to the code.</p></div>
+  <div class="tools">
+    <label class="search" for="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search projects, tools or results" autocomplete="off" aria-label="Search projects"></label>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  <div class="skillnote" id="skillnote" hidden></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <div class="head"><h2>Experience</h2></div>
+  <div class="tl">
+    <article><div class="when">Now<br><span class="cur">Current role</span></div><div><h3>Console Operator</h3><div class="org">Fuel station, Melbourne</div><ul><li>Serve 400 to 500 customers per shift across POS, orders and cash handling.</li><li>Receive deliveries and keep stock accurate and on the shelves.</li></ul></div></article>
+    <article><div class="when">Feb 2025 to Jul 2026</div><div><h3>IT Support Assistant</h3><div class="org">Smart Solar Energy Technologies, freelance remote</div><ul><li>Resolved 30 to 50 password, email and software requests each week as the go-to remote support for staff.</li><li>Created and managed 130+ Microsoft 365 user accounts and guided staff through the company CRM.</li></ul></div></article>
+    <article><div class="when">Placement</div><div><h3>IT Team Member, Placement</h3><div class="org">FreelancingHUB, client Neil Porter Legacy</div><ul><li>Collaborated with my project team to design and build reporting dashboards for a real client.</li><li>Automated the client's data entry in Airtable with linked tables that fill values automatically, saving 10+ hours a week.</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <div class="head"><h2>Toolkit</h2><p>Click a skill with a number to see the projects that use it.</p></div>
+  <div class="kit" id="kit"></div>
+</div></section>
+
+<section class="band" id="github"><div class="wrap">
+  <div class="head"><h2>On GitHub</h2><p>Every project has its code, notebooks and charts public on GitHub, grouped into six repositories.</p></div>
+  <div class="repos" id="repos"></div>
+  <div class="btns"><a class="btn main" href="https://github.com/tinak25">Open my GitHub profile →</a></div>
+</div></section>
+
+<section class="band alt" id="education"><div class="wrap">
+  <div class="head"><h2>Education and learning</h2></div>
+  <div class="creds">
+    <div class="cred"><div class="when">Completed June 2026</div><h3>Bachelor of Computer Science</h3><p>Deakin University, Melbourne. Data Science major, Distinction average.</p><span class="code">Data Science</span></div>
+    <div class="cred"><div class="when">Coursework</div><h3>Tableau dashboards</h3><p>Two dashboards (wind speed trends and an introduction dashboard) built in Deakin's data wrangling unit, on my public Tableau profile.</p><span class="code">Tableau</span></div>
+    <div class="cred"><div class="when">In progress</div><h3>Power BI for Data Analytics</h3><p>Luke Barousse's free course, building Power BI reporting skills alongside my portfolio.</p><span class="code">Power BI</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+  <div><h2>Let's find the story in your data.</h2><p>I'm available now for analytics, reporting, data science and software roles in Australia, and happy to relocate for an on-site role.</p></div>
+  <div class="mailbox">
+    <div class="addr">tinakumarii733@gmail.com</div>
+    <div class="btns" style="margin-top:0">
+      <button class="btn main" type="button" id="copy">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/tinakumari/">LinkedIn</a>
+      <a class="btn" href="https://github.com/tinak25">GitHub</a>
+    </div>
+    <div class="copied" id="copied" aria-live="polite"></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Tina Kumari, Melbourne VIC</span><span><a href="https://github.com/tinak25">GitHub</a> · <a href="https://www.linkedin.com/in/tinakumari/">LinkedIn</a> · Last updated December 2026</span></div></footer>
+<button class="totop" id="totop" type="button" aria-label="Back to top">↑</button>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div class="dl" id="dBody"></div></dialog>
+
+<script>
+{
+const GH='https://github.com/tinak25/';
+const P=[
+{id:'heart',cat:'ml',kind:'bars',title:'Does stacking really predict heart disease with 98.5% accuracy?',type:'Individual project',
+ desc:'Reproduced a published paper and found its 98.5% came from duplicate patients leaking into the test set.',stat:'Honest accuracy: about 83%, not 98.5%',
+ tags:['Python','scikit-learn','XGBoost','Stacking','Cross-validation'],repo:'data-science-projects/tree/main/heart-disease-prediction',
+ problem:'A 2024 paper (Bhagat, Sharma & Agarwal, Multimedia Tools and Applications) reported 98.53% accuracy for a stacking ensemble on the popular Kaggle heart disease dataset. Could it be reproduced, and is it real?',
+ approach:['Reproduced the paper\'s setup: RF, XGBoost and stacking all scored 100%.','Found the dataset has 1,025 rows but only 302 unique patients, each repeated 3 to 8 times. With a random 80/20 split, 202 of 205 test patients were also in training.','Re-ran on the 302 unique patients with repeated stratified 5-fold cross-validation (×10).','Spotted errors in the paper itself: its reported MCC of 1.0 disagrees with its own confusion matrix (0.971), and two table columns were duplicated.','Tuned the decision threshold out-of-fold to trade false alarms for fewer missed cases.'],
+ outcome:'Logistic Regression with a lowered threshold is the recommendation. At 0.3 it misses 12 of 164 cases instead of 21, for 44 false alarms instead of 29.',
+ nums:[['83.1%','LR honest accuracy'],['302','unique patients of 1,025 rows'],['202/205','test patients also in training'],['21 → 12','missed cases at threshold 0.3']]},
+{id:'iot',cat:'ml',kind:'scatter',title:'Detecting IoT network attacks: behaviour or port numbers?',type:'Individual project',
+ desc:'Compared 8 classifiers on RT-IoT2022 and showed tree models still detect attacks when the port shortcut is removed.',stat:'Random Forest: 0.984 macro F1 with no port features',
+ tags:['Python','scikit-learn','XGBoost','SVM','Pipelines'],repo:'data-science-projects/tree/main/iot-attack-classification',
+ problem:'Network attack classifiers often score near 100%. On RT-IoT2022, are the models learning attack behaviour, or just memorising which port each attack used in the capture?',
+ approach:['Deduplicated to 117,940 flows; fixed 2 unlabelled rows that had become a fake class.','Fitted preprocessing inside pipelines after an 80/20 stratified split to avoid leakage; tuned with 3-fold CV on a class-capped sample.','Trained 8 models (LR, KNN, DT, RF, XGBoost, Linear SVM, RBF SVM, soft voting) on two feature sets: all features, and no ports.','Showed the shortcut: DoS SYN was 100% port 21, MQTT 99.9% port 1883, Slowloris 99.2% port 80.'],
+ outcome:'Without ports, RF dropped only 0.995 → 0.984 and XGBoost 0.994 → 0.985 macro F1, while linear models fell further (LR 0.958 → 0.919). Recommended Random Forest without ports: 17 missed attacks out of 21,185 and 16 false alarms.',
+ nums:[['117,940','network flows'],['8 × 2','models × feature sets'],['0.984','RF macro F1, no ports'],['17','missed of 21,185 attacks']]},
+{id:'diet',cat:'da',kind:'dumbbell',title:'Diet, income and BMI in US adults (NHANES 2017 to 2020)',type:'Individual project',
+ desc:'Survey-weighted analysis of 7,613 adults linking diet quality, income and measured BMI from CDC data.',stat:'Calories vs BMI: ρ = 0.00. Income changes what people eat, not how much',
+ tags:['Python','pandas','Bokeh','Survey weights','Spearman'],repo:'data-analysis-projects/tree/main/diet-income-health-analysis',
+ problem:'How do diet, income and education relate to obesity in US adults, using real measured data rather than self-reported weight?',
+ approach:['Merged four NHANES files (demographics, two days of dietary recall, body measures); the notebook downloads them from the CDC automatically.','Kept adults 20+ with a complete Day 1 recall and measured BMI (n = 7,613), filtering missing values rather than zero-filling.','Applied dietary sample weights so results represent the US population; used Spearman correlations.','Built five charts: gender dumbbell, BMI vs kcal hexbin, income bars with a dropdown, a group explorer table and a correlation heatmap.'],
+ outcome:'42.1% of adults were obese, matching the CDC figure of 41.9%. Calories had no correlation with BMI. From low to high income, sugar fell 19% and fibre rose 12% at the same ~2,150 kcal. College graduates were 34% obese vs 45 to 47% for other groups.',
+ nums:[['7,613','adults analysed'],['42.1%','obese (CDC: 41.9%)'],['−19%','sugar, low → high income'],['34%','obese among college grads']]},
+{id:'garden',cat:'da',kind:'line',title:'What do gardeners ask? Text-mining 14 years of Q&A',type:'Individual project',
+ desc:'Regex and text mining over the full Gardening Stack Exchange dump to track demand, response times and who answers.',stat:'Answer rate fell from 99% (2011) to 63% (2023)',
+ tags:['Python','Regex','Bokeh','pycountry','XML'],repo:'data-analysis-projects/tree/main/gardening-analysis',
+ problem:'Gardening Stack Exchange has 14 years of questions. What do people ask about, when, and is the community still keeping up?',
+ approach:['Converted the XML data dump (Posts and Users) to CSV and cleaned HTML out of the text with regex.','Measured answer and acceptance rates and median wait time per year.','Drew a Lorenz curve of who writes the answers (no usernames shown).','Built a regex keyword explorer that runs in the browser, and parsed free-text user locations into countries.'],
+ outcome:'Accepted answers fell from 77% to 19% and median wait grew from ~3h to ~8 to 10h. The top 1% of answerers wrote 61% of answers. Identification is the top tag (18%), while disease questions go unanswered twice as often as average. Questions peak in May to June at 2.6× December.',
+ nums:[['99% → 63%','answer rate 2011 → 2023'],['61%','answers from top 1%'],['2.6×','May–June vs December'],['14×','"frost" in Nov vs Jul']]},
+{id:'yt',cat:'da',kind:'bars2',title:'COVID-19 news on YouTube: who gets views and engagement?',type:'Individual project',
+ desc:'Pulled 200 videos and 4,463 comments from BBC, CNN, Fox News and MSNBC with the YouTube Data API.',stat:'Fox News: 1.59 likes per 100 views, about double BBC',
+ tags:['Python','YouTube Data API','pandas','Matplotlib'],repo:'data-analysis-projects/tree/main/youtube-news-analysis',
+ problem:'Which major news channels drew the most attention on COVID-19 coverage, and whose audiences engaged most?',
+ approach:['Collected 200 COVID-19 videos and 4,463 comments from four channels via the YouTube Data API.','Compared views, likes per 100 views and comment lifespan per channel; removed commenter names.','Documented the limit: only the newest ~20 comment threads per video were collected, so timing measures comment lifespan.'],
+ outcome:'CNN took 47% of all views with a median of ~316k per video. Fox News had the highest engagement (1.59 likes per 100 views vs BBC 0.78 and CNN 0.85). MSNBC comments died out in a median ~1.6 days vs ~150 days on BBC.',
+ nums:[['200','videos'],['4,463','comments'],['47%','of views went to CNN'],['1.59','Fox likes per 100 views']]},
+{id:'place',cat:'da',kind:'dash',title:'Client dashboards and Airtable automation',type:'Team project',
+ desc:'Placement project for Neil Porter Legacy: reporting dashboards plus an automation that removed manual data entry.',stat:'Saved the client 10+ hours of data entry per week',
+ tags:['Airtable','Dashboards','Automation','Stakeholders'],repo:null,
+ problem:'The client was entering the same values into several tables by hand every week and wanted clearer reporting on their work.',
+ approach:['Met with the client through FreelancingHUB to understand their reporting needs.','Collaborated with my project team to design and build reporting dashboards.','Built an Airtable automation with linked tables so values fill in automatically instead of being typed twice.'],
+ outcome:'The automation saved the client 10+ hours of manual data entry every week, and the dashboards gave them one place to see their reporting.',
+ nums:[['10+ h','data entry saved per week'],['Real client','Neil Porter Legacy']]},
+{id:'wheel',cat:'ai',kind:'route',title:'Wheelchair route planner with A* search',type:'Individual project',
+ desc:'Accessible routing around Forest Hill, Nunawading and Blackburn that avoids steep ramps and narrow paths.',stat:'Reroutes all 36 barrier routes for 70 to 250 m extra',
+ tags:['Python','A*','Dijkstra','pytest','Heuristics'],repo:'ai-projects/tree/main/wheelchair-route-planner',
+ problem:'Shortest routes are not always usable in a wheelchair. Can a planner find accessible routes across local Melbourne destinations, and stay optimal?',
+ approach:['Mapped 21 points (19 real destinations and 2 barriers) with 30 segments.','Wrote A* and Dijkstra from scratch with three profiles: shortest, wheelchair (steep ×3, narrow ×2) and strict (barriers blocked).','Found the first heuristic was inadmissible (a terrain penalty inside it, and swapped lat/lon), so moved preferences into the cost function and used a straight-line heuristic.','Covered it with 7 pytest tests and benchmarked on generated grids up to 14,400 places.'],
+ outcome:'11% of shortest routes (36 of 342) cross a barrier; the wheelchair profile reroutes all of them. A* is optimal on all 420 pairs and expands about a third of Dijkstra\'s nodes on large grids, running ~2.5× faster.',
+ nums:[['36/342','routes cross a barrier'],['420/420','pairs optimal'],['~2.5×','faster than Dijkstra'],['7','tests passing']]},
+{id:'ttt',cat:'ai',kind:'gridttt',title:'Tic-tac-toe: value iteration vs Q-learning',type:'Individual project',
+ desc:'Two reinforcement learning agents tested against random, minimax and every possible opponent strategy.',stat:'11 of 20 Q-learning runs were beatable despite a 98% win rate',
+ tags:['Python','Reinforcement learning','MDP','Minimax','pytest'],repo:'ai-projects/tree/main/tic-tac-toe-rl',
+ problem:'Does a high win rate against a random opponent mean an agent plays well? Compare value iteration and tabular Q-learning on tic-tac-toe.',
+ approach:['Modelled the game with turn derived from mark counts (5,478 legal states).','Ran value iteration (converged in 4 sweeps) and Q-learning across 4 configs × 5 seeds × 20k games.','Found the logging bug that recorded losses as draws: the loss rate read 0% when it was really 11.5%.','Tested every agent against random, perfect minimax, and an exact worst-case search.'],
+ outcome:'Against random, VI won 99.5% and Q-learning 98.4%. Against perfect minimax all drew 100%. But the exact worst-case check showed VI never loses while 11 of 20 Q-learning runs can be beaten.',
+ nums:[['5,478','legal states'],['99.5%','VI wins vs random'],['0% → 11.5%','true early loss rate'],['11/20','Q runs beatable']]},
+{id:'airport',cat:'sys',kind:'lanes',title:'Airport flight simulator: threads and MPI',type:'Individual project',
+ desc:'Sequential, multithreaded, MPI and hybrid versions of a flight simulator, each tested against the sequential baseline.',stat:'Narrowing one lock cut run time from 1.84 s to 0.93 s',
+ tags:['C++17','Threads','MPI','Producer-consumer','Benchmarks'],repo:'airport-flight-simulator',
+ problem:'Simulate airport terminals generating flights and scale it across threads and machines without losing correctness.',
+ approach:['Built four versions: sequential, threads with a bounded producer-consumer queue, MPI, and hybrid MPI + threads.','Compared three lock modes (held, shared, local).','Replaced fixed-size MPI messages with Gather + Gatherv and had rank 0 share the work.','Wrote 6 unit tests and 13 cross-version checks.'],
+ outcome:'The threaded version held a lock while working, so threads took turns. Narrowing the lock halved the run time from 1.84 s to 0.93 s.',
+ nums:[['1.84 → 0.93 s','after narrowing lock'],['4','implementations'],['19','tests and checks']]},
+{id:'matrix',cat:'sys',kind:'heat',title:'Matrix multiplication across 7 parallel models',type:'Individual project',
+ desc:'Sequential, pthreads, OpenMP, MPI, MPI+OpenMP, OpenCL and MPI+OpenCL versions, every speed-up measured.',stat:'Loop order: 1.3× faster at N=1000 but 8.4× at N=1024',
+ tags:['C++17','OpenMP','MPI','OpenCL','pthreads'],repo:'parallel-programming-cpp/tree/main/matrix-multiplication',
+ problem:'How much does each parallel model actually speed up matrix multiplication, and what else matters?',
+ approach:['Implemented 7 versions and checked each against the sequential result (36 checks).','Measured loop order and compiler flags as well as parallelism.','Found and fixed unchecked OpenCL errors and a hybrid build missing -fopenmp.'],
+ outcome:'ikj loop order was 1.3× faster at N=1000 but 8.4× at N=1024, a power-of-two cache conflict. Compiling at -O0 was 3.9× slower.',
+ nums:[['7','parallel versions'],['8.4×','loop order at N=1024'],['36','correctness checks']]},
+{id:'sort',cat:'sys',kind:'sortbars',title:'Parallel sorting: quicksort, MPI and OpenCL',type:'Individual project',
+ desc:'Parallel quicksort and GPU-style sorts, with duplicate-heavy data exposing a quadratic worst case.',stat:'3-way partition: 6.54 s down to 0.19 s',
+ tags:['C++17','MPI','OpenCL','Algorithms'],repo:'parallel-programming-cpp/tree/main/parallel-sorting',
+ problem:'Which sorting strategies scale in parallel, and where do they break?',
+ approach:['Implemented sequential, MPI and OpenCL sorts with 46 correctness checks.','Found Lomuto quicksort goes quadratic on duplicates and switched to 3-way partitioning.','Fixed an MPI scatter that silently dropped values.'],
+ outcome:'3-way partitioning took the duplicate case from 6.54 s to 0.19 s. On OpenCL, odd-even sort was ~180× slower than bitonic.',
+ nums:[['6.54 → 0.19 s','with 3-way partition'],['~180×','bitonic vs odd-even'],['46','checks']]},
+{id:'traffic',cat:'sys',kind:'lanes2',title:'Traffic sensor simulator with MPI',type:'Individual project',
+ desc:'Producer-consumer traffic data pipeline where message batching decided whether parallelism helped at all.',stat:'Batching turned 7.7× slower into 1.5× faster',
+ tags:['C++17','MPI','Threads','Batching'],repo:'parallel-programming-cpp/tree/main/traffic-simulator',
+ problem:'Process traffic light sensor data in parallel and report the busiest lights per hour.',
+ approach:['Built sequential, threaded and MPI versions with 19 checks.','Fixed a 4096-byte MPI buffer that crashed on a 503 KB result.','Batched queue messages instead of sending one line per item; fixed hour keys.'],
+ outcome:'One message per line made the parallel version 7.7× slower than sequential; batching made it 1.5× faster. Sensor waits gave 8× with 8 producers.',
+ nums:[['7.7× slower','unbatched'],['1.5× faster','batched'],['8×','with 8 producers']]},
+{id:'bp',cat:'dl',kind:'net',title:'Backpropagation from scratch in NumPy',type:'Individual project',
+ desc:'Derived and coded every gradient of a two-layer network by hand, with no autograd, then verified it numerically.',stat:'Every gradient matched finite differences to under 2e-5 relative error',
+ tags:['Python','NumPy','Backpropagation','Gradient checking'],repo:'deep-learning-projects/tree/main/01-backprop-from-scratch',
+ problem:'Can backpropagation be derived and implemented by hand, layer by layer, and proven correct rather than assumed correct?',
+ approach:['Built an MLP (affine, ReLU, affine, MSE loss) in pure NumPy with no PyTorch or TensorFlow.','Derived each layer\'s local gradient from perturbation reasoning and wrote vectorised backward functions.','Composed them in reverse topological order for a full forward and backward pass.','Wrote a reusable central-difference gradient checker.'],
+ outcome:'Every analytical gradient, for each layer and end to end, matched the numerical check with relative error under 2e-5.',
+ nums:[['< 2e-5','relative gradient error'],['0','autograd libraries used']]},
+{id:'reg',cat:'dl',kind:'dumbbell',title:'Regularisation, capacity and generalisation',type:'Individual project',
+ desc:'Controlled PyTorch experiments on the Breast Cancer Wisconsin dataset testing model size and L2 weight decay.',stat:'Bigger model: perfect training accuracy, no test gain',
+ tags:['Python','PyTorch','L2 regularisation','Experiment design'],repo:'deep-learning-projects/tree/main/02-regularisation-capacity-generalisation',
+ problem:'How does controlling model complexity change generalisation? Isolate model size and L2 strength one at a time.',
+ approach:['Trained a small (64 units) and a large (256, 128, 64 units) MLP under identical seeds, split and optimiser.','Used a 70/15/15 stratified split with the scaler fitted on training data only.','Trained the large model at L2 strengths 0, 1e-4 and 1e-2, tracking weight norm and generalisation gap.','Added assertion checks that metrics were valid and training converged.'],
+ outcome:'The large model hit 1.00 training accuracy vs 0.99 but had a bigger gap (0.023 vs 0.013) and the same ~0.965 test accuracy. Raising L2 to 1e-2 cut the weight norm from ~14.08 to ~3.77 and the gap from ~0.0235 to ~0.0185.',
+ nums:[['~0.965','test accuracy, both sizes'],['14.08 → 3.77','weight norm with L2'],['0.0235 → 0.0185','generalisation gap']]},
+{id:'cnn',cat:'dl',kind:'bars2',title:'Recycling image classifier and domain shift',type:'Individual project',
+ desc:'ResNet-18 sorting waste into plastic, paper and metal, tested on a hand-collected real-world image set.',stat:'Accuracy fell from 0.893 to 0.560 on real-world photos',
+ tags:['Python','PyTorch','ResNet-18','Transfer learning','Augmentation'],repo:'deep-learning-projects/tree/main/03-recycling-image-cnn-classification',
+ problem:'Does data augmentation make an image classifier robust to real-world conditions, and how much does accuracy drop under a real domain shift?',
+ approach:['Fine-tuned an ImageNet ResNet-18 on 1,486 TrashNet images (plastic, paper, metal).','Compared a baseline with an augmented model (flips, rotation, colour jitter) under the same 5-epoch budget.','Analysed errors: metal was the weakest class, confused because of reflective surfaces.','Hand-collected a 25-image test set with real backgrounds and lighting.'],
+ outcome:'Baseline reached 0.893 accuracy and 0.891 macro F1. Augmentation under the same budget lowered accuracy to 0.737, and the real-world set dropped accuracy to 0.560 with no model change, showing the cost of domain shift.',
+ nums:[['0.893','in-domain test accuracy'],['0.560','real-world test accuracy'],['1,486','training images']]},
+{id:'lora',cat:'dl',kind:'sortbars',title:'DistilGPT2 fine-tuning: full vs LoRA',type:'Individual project',
+ desc:'Adapted a small language model to parliamentary text and compared full fine-tuning with LoRA on perplexity.',stat:'LoRA trained 0.18% of the parameters and recovered about half the gain',
+ tags:['Python','Hugging Face','PEFT','LoRA','LLMs'],repo:'deep-learning-projects/tree/main/04-distilgpt2-lora-finetuning',
+ problem:'When adapting a small pretrained language model to a specialised domain, how much does full fine-tuning help, and how much of that can LoRA recover cheaply?',
+ approach:['Extracted and cleaned two public Australian parliamentary committee reports: one for training (~92k tokens) and validation (~22k), one held out as a related domain (~100k).','Measured pretrained DistilGPT2 perplexity as the baseline.','Fully fine-tuned all 81.9M parameters for 1 epoch.','Trained a fresh model with LoRA (rank 8, attention only, 147K parameters) under the same protocol.'],
+ outcome:'Full fine-tuning cut perplexity from 51.80 to 27.23 in-domain and 61.28 to 37.13 on the held-out domain. LoRA reached 40.85 and 48.32 while updating 0.18% of the parameters in about half the training time.',
+ nums:[['51.80 → 27.23','perplexity, full fine-tune'],['40.85','perplexity, LoRA'],['0.18%','parameters LoRA updates']]}
+];
+
+const ORD=['da','ml','dl','ai','sys'];P.sort((a,b)=>ORD.indexOf(a.cat)-ORD.indexOf(b.cat));
+
+
+const CATS=[['all','All'],['da','Data analytics'],['ml','Machine learning'],['dl','Deep learning'],['ai','AI'],['sys','Systems and C++']];
+const CL=Object.fromEntries(CATS);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
+function art(p,i){
+ const r=rnd(i*977+13),W=320,H=180,ink='var(--taupe)',red='var(--rose)';let g='';
+ const base=`<line x1="24" y1="152" x2="296" y2="152" stroke="var(--mute)" stroke-width="1" opacity=".5"/>`;
+ switch(p.kind){
+ case 'bars':{const v=[98.5,100,100,85.9,82];g=v.map((x,j)=>`<rect x="${40+j*50}" y="${152-x*1.1}" width="30" height="${x*1.1}" fill="${ink}" opacity=".35"/>`).join('')+`<rect x="40" y="${152-83.1*1.1}" width="250" height="2" fill="${red}"/><text x="292" y="${152-83.1*1.1-6}" text-anchor="end" font-size="14" font-weight="700" fill="${red}">83%</text>`+base;break}
+ case 'scatter':for(let j=0;j<90;j++){const c=j%3,x=40+r()*80+c*85,y=40+r()*90;g+=`<circle cx="${x}" cy="${y}" r="${3+r()*3}" fill="${c==1?red:ink}" opacity=".6"/>`}break;
+ case 'dumbbell':[[60,110],[70,125],[80,120],[95,140]].forEach(([a,b],j)=>{const y=42+j*30;g+=`<line x1="${a*1.6}" y1="${y}" x2="${b*1.6}" y2="${y}" stroke="var(--mute)" stroke-width="3" opacity=".5"/><circle cx="${a*1.6}" cy="${y}" r="8" fill="${ink}"/><circle cx="${b*1.6}" cy="${y}" r="8" fill="${red}"/>`});break;
+ case 'line':{let pts=[];for(let j=0;j<13;j++)pts.push(`${30+j*22},${38+j*7+r()*8}`);g=`<polyline points="${pts.join(' ')}" fill="none" stroke="${red}" stroke-width="4" stroke-linejoin="round"/>`;let q=[];for(let j=0;j<13;j++)q.push(`${30+j*22},${120+Math.sin(j)*14}`);g+=`<polyline points="${q.join(' ')}" fill="none" stroke="${ink}" stroke-width="2.5" opacity=".6"/>`+base;break}
+ case 'bars2':{const v=[47,20,18,15];g=v.map((x,j)=>`<rect x="40" y="${32+j*30}" width="${x*5}" height="20" fill="${j?ink:red}" opacity="${j?.45:1}"/>`).join('');break}
+ case 'dash':g=`<rect x="24" y="24" width="130" height="60" fill="${ink}" opacity=".25"/><rect x="166" y="24" width="130" height="60" fill="${ink}" opacity=".15"/><rect x="24" y="96" width="272" height="60" fill="${ink}" opacity=".12"/>`;for(let j=0;j<8;j++)g+=`<rect x="${36+j*32}" y="${150-(16+r()*40)}" width="18" height="${0}" fill="${ink}"/>`;g+=`<text x="38" y="66" font-size="28" font-weight="700" fill="${red}">10+ h</text>`;for(let j=0;j<10;j++){const h=10+r()*38;g+=`<rect x="${38+j*25}" y="${150-h}" width="14" height="${h}" fill="${ink}" opacity=".6"/>`}break;
+ case 'route':{const n=[[40,140],[90,60],[150,110],[200,40],[260,90],[285,150],[120,150]];[[0,1],[1,3],[3,4],[4,5],[0,6],[6,2],[2,4],[1,2]].forEach(([a,b])=>g+=`<line x1="${n[a][0]}" y1="${n[a][1]}" x2="${n[b][0]}" y2="${n[b][1]}" stroke="var(--mute)" stroke-width="2" opacity=".5"/>`);g+=`<polyline points="40,140 120,150 150,110 260,90 285,150" fill="none" stroke="${red}" stroke-width="4"/>`+n.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${ink}"/>`).join('');break}
+ case 'gridttt':{g=`<g stroke="${ink}" stroke-width="4" opacity=".7"><line x1="130" y1="30" x2="130" y2="150"/><line x1="190" y1="30" x2="190" y2="150"/><line x1="100" y1="70" x2="220" y2="70"/><line x1="100" y1="110" x2="220" y2="110"/></g>`;const X=(x,y)=>`<path d="M${x-12} ${y-12}L${x+12} ${y+12}M${x+12} ${y-12}L${x-12} ${y+12}" stroke="${red}" stroke-width="5"/>`,O=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${ink}" stroke-width="5"/>`;g+=X(115,50)+O(160,90)+X(205,130)+O(115,130)+X(205,50);break}
+ case 'lanes':case 'lanes2':for(let j=0;j<4;j++){const y=40+j*30;g+=`<line x1="30" y1="${y}" x2="290" y2="${y}" stroke="var(--mute)" opacity=".4"/>`;let x=34;while(x<280){const w=14+r()*34;g+=`<rect x="${x}" y="${y-9}" width="${Math.min(w,286-x)}" height="18" fill="${(j+Math.floor(x))%5==0?red:ink}" opacity=".6"/>`;x+=w+4+r()*10}}break;
+ case 'heat':for(let a=0;a<8;a++)for(let b=0;b<14;b++){const v=r();g+=`<rect x="${34+b*18.5}" y="${24+a*17}" width="16" height="15" fill="${a==b%8?red:ink}" opacity="${a==b%8?.9:.15+v*.6}"/>`}break;
+ case 'sortbars':for(let j=0;j<24;j++){const h=20+((j*37)%24)*4.5;g+=`<rect x="${30+j*11}" y="${152-h}" width="8" height="${h}" fill="${j>15?red:ink}" opacity="${j>15?1:.5}"/>`}g+=base;break;
+ case 'net':{const L=[3,5,5,2],xs=[50,130,210,280];let nodes=L.map((c,k)=>Array.from({length:c},(_,m)=>[xs[k],90+(m-(c-1)/2)*28]));for(let k=0;k<3;k++)nodes[k].forEach(a=>nodes[k+1].forEach(b=>g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--mute)" opacity=".35"/>`));nodes.flat().forEach(([x,y],m)=>g+=`<circle cx="${x}" cy="${y}" r="8" fill="${m>=13?red:ink}"/>`);break}
+ }
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(p.title)} illustration">${g}</svg>`;
+}
+
+const KIT=[
+ ['Data and analysis',['Python','pandas','SQL','PostgreSQL','R','Regex','Survey weights','Spearman']],
+ ['Reporting and visualisation',['Power BI','Tableau','Excel','Airtable','Dashboards','Bokeh','Matplotlib','Plotly']],
+ ['Machine learning',['scikit-learn','XGBoost','Cross-validation','Stacking','SVM','Pipelines']],
+ ['Deep learning and AI',['PyTorch','TensorFlow','Hugging Face','LoRA','CNN','A*','Reinforcement learning']],
+ ['Systems',['C++17','Threads','MPI','OpenMP','OpenCL','pthreads']],
+ ['Tools and testing',['Git','pytest','Docker','Figma','Jupyter']]
+];
+const REPOS=[
+ ['data-analysis-projects','Exploratory analysis and reporting: NHANES diet and BMI, gardening Q&A text mining, YouTube news engagement.','Python · Bokeh'],
+ ['data-science-projects','Machine learning with honest evaluation: heart disease prediction and IoT attack classification.','scikit-learn · XGBoost'],
+ ['deep-learning-projects','Backprop from scratch, regularisation, CNN image classification and LoRA fine-tuning.','PyTorch · Hugging Face'],
+ ['ai-projects','A* wheelchair route planner and tic-tac-toe reinforcement learning, both with tests.','Python · pytest'],
+ ['airport-flight-simulator','Threads, a bounded producer-consumer queue, MPI and a hybrid version, with benchmarks.','C++17 · MPI'],
+ ['parallel-programming-cpp','Matrix multiplication, sorting and a traffic simulator across pthreads, OpenMP, MPI and OpenCL.','C++17 · OpenCL']
+];
+const FIND=[
+ ['heart','Heart disease model','Accuracy',98.5,83.1,100,'98.5%','83.1%','A published paper reported 98.5%. The dataset repeats the same 302 patients, so most test patients were also in training. Tested on unique patients, honest accuracy is about 83%.'],
+ ['ttt','Tic-tac-toe agent','Early loss rate',0,11.5,15,'0%','11.5%','A logging bug recorded every loss as a draw, so the agent looked unbeatable. Fixing it showed an 11.5% loss rate in the first 1,000 games.'],
+ ['airport','Airport simulator','Run time',1.84,0.93,2,'1.84 s','0.93 s','The threaded version held a lock while doing its work, so the threads took turns. Narrowing the lock halved the run time.'],
+ ['sort','Quicksort on duplicates','Run time',6.54,0.19,7,'6.54 s','0.19 s','Lomuto partitioning goes quadratic when values repeat. Switching to a 3-way partition made it 34× faster.']
+];
+const uses=s=>P.filter(p=>p.tags.some(t=>t.toLowerCase()==s.toLowerCase()));
+$('stats').innerHTML=[[P.length,'projects with code and write-ups'],['98.5 → 83%','published accuracy, after I checked it'],['10+ h','data entry saved per week on placement'],['Distinction','average, Deakin Data Science']].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+
+/* query console */
+const Q={
+ profile:["SELECT * FROM graduates\nWHERE name = 'Tina Kumari';",[['degree','BCompSci, Data Science major'],['uni','Deakin University'],['result','Distinction average'],['graduated','June 2026'],['region','Melbourne, open to relocating'],['status','<span class="ok">● available now</span>']]],
+ projects:["SELECT category, COUNT(*)\nFROM projects GROUP BY category;",CATS.slice(1).map(([k,l])=>[l.toLowerCase(),String(P.filter(p=>p.cat==k).length)+' projects'])],
+ skills:["SELECT skill FROM toolkit\nWHERE used_in_projects > 2;",null],
+ contact:["SELECT email, linkedin, github\nFROM contact;",[['email','tinakumarii733@gmail.com'],['linkedin','<a href="https://www.linkedin.com/in/tinakumari/">in/tinakumari</a>'],['github','<a href="https://github.com/tinak25">tinak25</a>'],['location','Melbourne, VIC']]]
+};
+{const all=KIT.flatMap(k=>k[1]).map(s=>[s,uses(s).length]).filter(x=>x[1]>2).sort((a,b)=>b[1]-a[1]).slice(0,6);Q.skills[1]=all.map(([s,n])=>[esc(s.toLowerCase()),n+' projects'])}
+$('qtabs').innerHTML=Object.keys(Q).map(k=>`<button type="button" id="qt-${k}" data-q="${k}">${k}</button>`).join('');
+let qtimer=null;
+function runQ(k){clearInterval(qtimer);const [txt,rows]=Q[k];
+ for(const b of $('qtabs').children)b.setAttribute('aria-pressed',b.dataset.q==k);
+ $('qrows').innerHTML='';$('qfoot').textContent='';
+ const done=()=>{$('qtext').innerHTML=hl(txt);$('qrows').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('qfoot').textContent=`${rows.length} rows returned`};
+ if(reduce){done();return}
+ let i=0;qtimer=setInterval(()=>{i+=2;$('qtext').innerHTML=hl(txt.slice(0,i))+'<span class="caret"></span>';if(i>=txt.length){clearInterval(qtimer);done()}},22)}
+function hl(t){return esc(t).replace(/\b(SELECT|FROM|WHERE|GROUP BY|COUNT)\b/g,'<span class="k">$1</span>').replace(/'[^']*'?/g,m=>`<span class="s">${m}</span>`)}
+$('qtabs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)runQ(b.dataset.q)});
+runQ('profile');
+
+/* findings */
+$('ftabs').innerHTML=FIND.map(f=>`<button type="button" id="ft-${f[0]}" data-f="${f[0]}"><b>${f[1]}</b><span>${f[2]}: ${f[6]} → ${f[7]}</span></button>`).join('');
+function showF(id){const f=FIND.find(x=>x[0]==id);
+ for(const b of $('ftabs').children)b.setAttribute('aria-pressed',b.dataset.f==id);
+ $('fview').innerHTML=`<div class="lbl">${f[1]} · ${f[2]}</div><div class="pair"><div class="was"><b>${f[6]}</b><span>reported</span></div><div class="arr">→</div><div class="now"><b>${f[7]}</b><span>after checking</span></div></div><div class="meter"><i class="m1" style="width:${100*f[3]/f[5]}%"></i></div><div class="meter"><i class="m2" style="width:0"></i></div><p>${f[8]}</p><button class="btn go" type="button" data-open="${f[0]}">Read the case study →</button>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const m=$('fview').querySelector('.m2');if(m)m.style.width=Math.max(1.5,100*f[4]/f[5])+'%'}))}
+$('ftabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)showF(b.dataset.f)});
+showF('heart');
+
+/* projects */
+const grid=$('grid'),fil=$('filters'),note=$('skillnote'),qi=$('q');
+let cur='all',skill=null,list=P;
+const hay=p=>[p.title,p.desc,p.stat,p.type,CL[p.cat],...p.tags].join(' ').toLowerCase();
+function renderFilters(){fil.innerHTML=CATS.map(([k,l])=>{const n=k=='all'?P.length:P.filter(p=>p.cat==k).length;return `<button type="button" id="f-${k}" data-k="${k}" aria-pressed="${!skill&&k==cur}">${l}<span class="n">${n}</span></button>`}).join('')}
+function render(){
+ const q=qi.value.trim().toLowerCase();
+ list=(skill?uses(skill):P.filter(p=>cur=='all'||p.cat==cur)).filter(p=>!q||q.split(/\s+/).every(w=>hay(p).includes(w)));
+ note.hidden=!skill;
+ if(skill)note.innerHTML=`<span>Showing projects that use <b>${esc(skill)}</b></span><button type="button" id="clr">Show all</button>`;
+ $('count').textContent=`${list.length} of ${P.length} projects`;
+ grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="thumb" data-open="${p.id}" title="Open case study">${art(p,P.indexOf(p))}</div><div class="cb"><div class="meta">${CL[p.cat]} · ${esc(p.type)}</div><div class="metric">${esc(p.stat)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="acts"><button type="button" data-open="${p.id}">Read case study</button>${p.repo?`<a href="${GH+p.repo}">View on GitHub →</a>`:'<span class="priv">Client work, not public</span>'}</div></div></article>`).join(''):`<div class="empty">No projects match “${esc(qi.value)}”. Try a tool like SQL or PyTorch.</div>`}
+fil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;skill=null;renderFilters();render()});
+note.addEventListener('click',e=>{if(e.target.id=='clr'){skill=null;cur='all';renderFilters();render()}});
+qi.addEventListener('input',render);
+$('kit').innerHTML=KIT.map(([h,items])=>`<section><h3>${h}</h3><div class="chips">${items.map(s=>{const n=uses(s).length;return n?`<button type="button" data-skill="${esc(s)}">${esc(s)}<em>${n}</em></button>`:`<span>${esc(s)}</span>`}).join('')}</div></section>`).join('');
+$('kit').addEventListener('click',e=>{const b=e.target.closest('[data-skill]');if(!b)return;skill=b.dataset.skill;qi.value='';renderFilters();render();$('work').scrollIntoView()});
+$('repos').innerHTML=REPOS.map(([n,d,t])=>`<a class="repo" href="${GH+n}"><span class="rn">tinak25/${n}</span><p>${d}</p><span class="rl"><em>${t}</em><span>View repository →</span></span></a>`).join('');
+
+/* case study dialog */
+const dlg=$('dlg'),body=$('dBody');
+function open(id){const pool=list.some(p=>p.id==id)?list:P;const i=pool.findIndex(x=>x.id==id);const p=pool[i];if(!p)return;
+ const prev=pool[(i-1+pool.length)%pool.length],next=pool[(i+1)%pool.length];
+ body.innerHTML=`<button class="x" type="button" aria-label="Close" id="dClose">×</button><div class="meta">${CL[p.cat]} · ${esc(p.type)}</div><h2 id="dTitle">${esc(p.title)}</h2>${p.nums.length?`<div class="nums">${p.nums.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`:''}<h4>The problem</h4><p>${esc(p.problem)}</p><h4>My approach</h4><ul>${p.approach.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><h4>The outcome</h4><p>${esc(p.outcome)}</p><div class="tags" style="margin:16px 0">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="dbtns">${p.repo?`<a class="btn main" href="${GH+p.repo}">View code on GitHub →</a>`:''}</div>${pool.length>1?`<div class="dnav"><button type="button" data-go="${prev.id}">← ${esc(prev.title.length>34?prev.title.slice(0,32)+'…':prev.title)}</button><button type="button" data-go="${next.id}">${esc(next.title.length>34?next.title.slice(0,32)+'…':next.title)} →</button></div>`:''}`;
+ body.dataset.prev=prev.id;body.dataset.next=next.id;
+ if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+ dlg.scrollTop=0;body.scrollTop=0;
+ try{history.replaceState(null,'','#'+p.id)}catch(_){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
+body.addEventListener('click',e=>{if(e.target.id=='dClose')dlg.close();const g=e.target.closest('[data-go]');if(g)open(g.dataset.go)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{try{history.replaceState(null,'','#work')}catch(_){}});
+dlg.addEventListener('keydown',e=>{if(e.key=='ArrowRight')open(body.dataset.next);if(e.key=='ArrowLeft')open(body.dataset.prev)});
+
+/* nav highlight, back to top, copy */
+const links=[...$('nav').querySelectorAll('a')];
+const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+en.target.id))},{rootMargin:'-45% 0px -50% 0px'});
+['work','experience','skills','github','contact'].forEach(id=>io.observe($(id)));
+const tt=$('totop');addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>900),{passive:true});
+tt.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('tinakumarii733@gmail.com');$('copied').textContent='Copied to clipboard'}catch(_){$('copied').textContent='Copy is blocked here, select the address above instead'}});
+renderFilters();render();
+const h=location.hash.slice(1);if(P.some(p=>p.id==h))open(h);
+}
+</script>
+</body>
+</html>
